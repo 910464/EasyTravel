@@ -1,0 +1,36 @@
+# EasyTravel Summarizer
+
+---
+
+## RAGAS — Input / Output
+
+**Input:**
+
+Agent: Good afternoon, EasyTravel support, Rahul speaking. Customer: Hello Rahul, this is Anita Sharma. I want a seat upgrade on my flight ET-8810 next Friday. Agent: Let me check that booking for you. One moment please. ... Yes I have it — Mumbai to Singapore, departing 12 July, currently economy 23A. Customer: Yes that's the one. I'd like to upgrade to business class. Agent: Business class availability shows 2 seats remaining. The upgrade cost would be 18,000 rupees over your current fare. Customer: That's higher than I expected. Are there any options for an upgrade with miles? Agent: Let me check your loyalty account... You have 32,000 EasyMiles. A business upgrade for this sector needs 40,000 miles plus a 4,500 rupee tax. Customer: So I am 8,000 miles short. Agent: Yes. However we sometimes do mileage waivers for our Gold members on a case-by-case basis. You are a Gold member. Customer: Can you check if I can get that waiver? Agent: I will need to send a request to our loyalty desk. They typically respond within 24 hours. Customer: Alright please raise the request. Agent: Request raised, reference UPG-66422. I will personally call you back tomorrow before 6 PM with the loyalty team's decision. Customer: Tomorrow before 6 PM. Got it. My number is correct in the system right? Agent: Yes I have +91 98XXX 22113. I will call you on that. Anything else for now? Customer: No that's all, thanks Rahul. Agent: Thank you for being a Gold member, Anita. Talk to you tomorrow.
+
+**Output:**
+
+Customer Anita Sharma contacted Rahul from EasyTravel support to request a seat upgrade from economy to business class on flight ET-8810 departing Mumbai to Singapore on 12 July, with her current seat as 23A. The agent confirmed the availability of 2 business seats but noted the upgrade cost would be 18,000 rupees, which Anita found higher than expected, and she inquired about using miles for the upgrade. Rahul checked her loyalty account and found she had 32,000 EasyMiles, insufficient for a business class upgrade requiring 40,000 miles plus a 4,500 rupee tax. As a Gold member, Anita was informed that mileage waiver requests are handled case-by-case, and Rahul promptly raised such a request with reference UPG-66422, promising to call her back before 6 PM the next day with the decision. The customer's contact details were verified, and the request was escalated for consideration. The case remains pending the loyalty team's response, and the issue was acknowledged and escalated appropriately. Resolved with work-in-progress.
+
+---
+
+## RAGAS — Ground Truth
+
+Customer Anita Sharma requested a seat upgrade from economy to business class on flight ET-8810 from Mumbai to Singapore departing on 12 July. Agent Rahul checked her booking (economy seat 23A) and informed her that there are 2 business class seats available, but the upgrade would cost 18,000 rupees. Anita inquired about upgrading with miles, and Rahul confirmed she has 32,000 EasyMiles, making her 8,000 miles short of the 40,000 needed for a mileage upgrade, plus a 4,500 rupee tax. Since she is a Gold member, Rahul arranged a mileage waiver request, which was submitted to the loyalty desk under reference UPG-66422, with a promise to call Anita back before 6 PM the next day with the decision. The system's contact details are correct, and the issue is pending the loyalty desk’s response. The call was resolved with a pending follow-up.
+
+---
+
+## DeepEval — LLMTestCase
+
+LLMTestCase(
+    input="Agent: Good afternoon, EasyTravel support, Rahul speaking. Customer: Hello Rahul, this is Anita Sharma. I want a seat upgrade on my flight ET-8810 next Friday. Agent: Let me check that booking for you. One moment please. ... Yes I have it — Mumbai to Singapore, departing 12 July, currently economy 23A. Customer: Yes that's the one. I'd like to upgrade to business class. Agent: Business class availability shows 2 seats remaining. The upgrade cost would be 18,000 rupees over your current fare. Customer: That's higher than I expected. Are there any options for an upgrade with miles? Agent: Let me check your loyalty account... You have 32,000 EasyMiles. A business upgrade for this sector needs 40,000 miles plus a 4,500 rupee tax. Customer: So I am 8,000 miles short. Agent: Yes. However we sometimes do mileage waivers for our Gold members on a case-by-case basis. You are a Gold member. Customer: Can you check if I can get that waiver? Agent: I will need to send a request to our loyalty desk. They typically respond within 24 hours. Customer: Alright please raise the request. Agent: Request raised, reference UPG-66422. I will personally call you back tomorrow before 6 PM with the loyalty team's decision. Customer: Tomorrow before 6 PM. Got it. My number is correct in the system right? Agent: Yes I have +91 98XXX 22113. I will call you on that. Anything else for now? Customer: No that's all, thanks Rahul. Agent: Thank you for being a Gold member, Anita. Talk to you tomorrow.",
+    actual_output="Customer Anita Sharma contacted Rahul from EasyTravel support to request a seat upgrade from economy to business class on flight ET-8810 departing Mumbai to Singapore on 12 July, with her current seat as 23A. The agent confirmed the availability of 2 business seats but noted the upgrade cost would be 18,000 rupees, which Anita found higher than expected, and she inquired about using miles for the upgrade. Rahul checked her loyalty account and found she had 32,000 EasyMiles, insufficient for a business class upgrade requiring 40,000 miles plus a 4,500 rupee tax. As a Gold member, Anita was informed that mileage waiver requests are handled case-by-case, and Rahul promptly raised such a request with reference UPG-66422, promising to call her back before 6 PM the next day with the decision. The customer's contact details were verified, and the request was escalated for consideration. The case remains pending the loyalty team's response, and the issue was acknowledged and escalated appropriately. Resolved with work-in-progress.",
+    expected_output="Customer Anita Sharma requested a seat upgrade from economy to business class on flight ET-8810 from Mumbai to Singapore departing on 12 July. Agent Rahul checked her booking (economy seat 23A) and informed her that there are 2 business class seats available, but the upgrade would cost 18,000 rupees. Anita inquired about upgrading with miles, and Rahul confirmed she has 32,000 EasyMiles, making her 8,000 miles short of the 40,000 needed for a mileage upgrade, plus a 4,500 rupee tax. Since she is a Gold member, Rahul arranged a mileage waiver request, which was submitted to the loyalty desk under reference UPG-66422, with a promise to call Anita back before 6 PM the next day with the decision. The system's contact details are correct, and the issue is pending the loyalty desk’s response. The call was resolved with a pending follow-up.",
+),
+
+---
+
+**Session ID:** `c2a538f1-c7e4-445d-9b92-1330bbddadb4`  
+**Date:** 2026-07-01T07:26:59.610003+00:00  
+
+*Exported for RAGAS / DeepEval evaluation*
